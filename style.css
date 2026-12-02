@@ -1,0 +1,248 @@
+:root {
+  /* Bakgrunnsfarger */
+  --bg-primary: #0f172a;      /* Hovedbakgrunn på hele siden */
+  --bg-secondary: #1e293b;    /* Bakgrunn på kort, bokser og meny */
+  --bg-tertiary: #334155;     /* Hover-effekter eller inndatafelt */
+  --bg-quaternary: #475569;   /* Steg lysere enn tertiary */
+
+  /* Tekstfarger */
+  --text-primary: #f8fafc;    /* Hovedtekst og overskrifter */
+  --text-secondary: #cbd5e1;  /* Brødtekst og mindre viktig info */
+  --text-muted: #94a3b8;      /* Nedtonet tekst, datoer, plassholdere */
+
+  /* Aksentfarger (knapper og lenker) */
+  --accent: #3b82f6;          /* Hovedfarge på knapper/lenker */
+  --accent-hover: #2563eb;    /* Når musa holdes over */
+
+  /* Rammer og status */
+  --border: #334155;          /* Tynne linjer og rammer */
+  --success: #22c55e;         /* Grønn (f.eks. fullført) */
+  --danger: #ef4444;          /* Rød (f.eks. slett / feil) */
+
+  /* Avrunding og tekststørrelser */
+  --radius: 8px;
+  --fs-md: clamp(14px, 2.5vw, 16px);
+  --fs-lg: clamp(16px, 3vw, 20px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(16px, 3vh, 24px);
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 0;
+}
+
+/* Shared button & input defaults */
+button {
+    background-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: bold;
+    font-size: var(--fs-md);
+    padding: 10px 14px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ========================
+   ADD CONTAINER
+   ======================== */
+
+#add-container {
+    background-color: var(--bg-secondary);
+    width: min(100% - 20px, 400px);
+    padding: 14px;
+    margin-top: 40px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+#add-container button {
+    width: 100%;
+}
+
+#add-container > div {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#add-container input[type="text"] {
+    background-color: var(--bg-tertiary);
+    width: 100%;
+    padding: 10px 12px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    font-size: var(--fs-md);
+    transition: border-color 0.15s ease;
+}
+
+#add-container input[type="text"]::placeholder {
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+#add-container input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+#add-container > div > div {
+    display: flex;
+    gap: 10px;
+}
+
+#add-container > div > div > input[type="text"]:first-child {
+    width: 40%;
+    text-align: center;
+}
+
+#add-container input[type="text"].input-error {
+    border-color: var(--danger);
+}
+
+/* ========================
+   ITEMS CONTAINER
+   ======================== */
+
+#items-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--bg-secondary);
+    width: min(100% - 20px, 800px);
+    max-height: min(500px, 60dvh);
+    padding: 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-top: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-tertiary) transparent;
+}
+
+#items-container > div {
+    background-color: var(--bg-quaternary);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-radius: var(--radius);
+}
+
+#items-container > div:last-child {
+    border-bottom: none;
+}
+
+#items-container > div > div {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+#items-container > div > div > h2 {
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-size: clamp(12px, 2.4vw, 16px);
+    min-width: 0;
+}
+
+#items-container > div > div > h2:empty {
+    display: none !important;
+}
+
+/* Row 1: Title + optional Release Date */
+#items-container > div > div:first-child > h2:first-child {
+    flex: 1;
+    width: 100%;
+    font-size: clamp(12px, 2.5vw, 18px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#items-container > div > div:first-child > h2:nth-child(2) {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+
+/* Row 2: Currency + Price */
+#items-container > div > div:nth-child(2):not(:last-child) > h2:first-child {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+#items-container > div > div:nth-child(2):not(:last-child) > h2:last-child {
+    flex: 1;
+}
+
+/* Row 3: Link + Open Button */
+#items-container > div > div:last-child > h2 {
+    flex: 1;
+    display: block;
+    align-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#items-container > div > div:last-child > button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    aspect-ratio: 1 / 1;
+}
+
+#items-container > div > div:last-child > button > i {
+    pointer-events: none;
+}
