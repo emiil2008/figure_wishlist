@@ -56,7 +56,14 @@ stages.forEach((stage) => {
     });
 });
 
-const items = JSON.parse(localStorage.getItem("items_data")) || [];
+let items = [];
+try {
+    items = JSON.parse(localStorage.getItem("items_data")) || [];
+} catch (err) {
+    console.error(`Error fetching data: ${err}`);
+    localStorage.setItem("items_data", JSON.stringify([]));
+}
+
 items.forEach((item) => {
     itemsContainer.insertAdjacentHTML("beforeend", createItem(item));
 });
